@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0.0",
+  "planId": "demo-template-v1",
+  "title": "功能验证示例模板（待替换为正式课表）",
+  "status": "template",
+  "updatedAt": "2026-11-30T12:45:00.000Z",
+  "notes": "当前为内置示例模板，用于验证 TAB 同步高亮、合成试听、把位平移滑块、OMC 计次与记录功能。确认 App 好用后可随时替换为正式定制课表。",
+  "routines": [
+    {
+      "id": "quick-15",
+      "label": "15 分钟体验档",
+      "estimatedMinutes": 15,
+      "description": "快速体验全部练习模块",
+      "items": [
+        { "exerciseId": "demo-single-string-riff", "durationSeconds": 300 },
+        { "exerciseId": "demo-omc-dae", "durationSeconds": 240 },
+        { "exerciseId": "demo-power-chord-groove", "durationSeconds": 360 }
+      ]
+    },
+    {
+      "id": "standard-30",
+      "label": "30 分钟标准档",
+      "estimatedMinutes": 30,
+      "description": "完整循环示例",
+      "items": [
+        { "exerciseId": "demo-single-string-riff", "durationSeconds": 600 },
+        { "exerciseId": "demo-omc-dae", "durationSeconds": 480 },
+        { "exerciseId": "demo-power-chord-groove", "durationSeconds": 720 }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "demo-single-string-riff",
+      "title": "单弦 Riff 示例（支持把位平移 & 试听）",
+      "category": "riff",
+      "mode": "metronome",
+      "durationSeconds": 300,
+      "bpm": {
+        "default": 80,
+        "min": 50,
+        "max": 130,
+        "target": 100
+      },
+      "timeSignature": {
+        "beatsPerBar": 4,
+        "beatUnit": 4
+      },
+      "subdivision": 2,
+      "drumPattern": "rock-8",
+      "fretShift": {
+        "enabled": true,
+        "baseFret": 2,
+        "defaultOffset": 5,
+        "minOffset": 0,
+        "maxOffset": 10
+      },
+      "tab": {
+        "stepsPerBeat": 2,
+        "totalSteps": 8,
+        "steps": [
+          { "step": 0, "pick": "D", "accent": true, "notes": [{ "string": 6, "fret": 2, "finger": 1 }] },
+          { "step": 1, "pick": "U", "notes": [{ "string": 6, "fret": 2, "finger": 1 }] },
+          { "step": 2, "pick": "D", "notes": [{ "string": 6, "fret": 4, "finger": 3 }] },
+          { "step": 3, "pick": "U", "notes": [{ "string": 6, "fret": 2, "finger": 1 }] },
+          { "step": 4, "pick": "D", "accent": true, "notes": [{ "string": 6, "fret": 5, "finger": 4 }] },
+          { "step": 5, "pick": "U", "notes": [{ "string": 6, "fret": 2, "finger": 1 }] },
+          { "step": 6, "pick": "D", "notes": [{ "string": 6, "fret": 4, "finger": 3 }] },
+          { "step": 7, "pick": "U", "notes": [{ "string": 6, "fret": 3, "finger": 2 }] }
+        ]
+      },
+      "instructions": "示例谱面：默认向右平移 +5 品（落在 7~10 品），拖动下方「把位平移」滑块可实时更改品数与示范音高。",
+      "graduationCriteria": "示例目标：原把位（2 品）同时达到 100 BPM 稳弹",
+      "poolStatus": "active",
+      "masteryTarget": {
+        "minBpm": 100,
+        "maxStartFret": 2,
+        "minSessions": 2,
+        "requireAllInSingleSession": true
+      }
+    },
+    {
+      "id": "demo-omc-dae",
+      "title": "1 分钟和弦转换示例（D / A / E）",
+      "category": "chords",
+      "mode": "omc",
+      "durationSeconds": 240,
+      "omcPairs": ["D ↔ A", "A ↔ E", "D ↔ E"],
+      "chords": [
+        {
+          "name": "D",
+          "baseFret": 1,
+          "frets": [null, null, 0, 2, 3, 2],
+          "fingers": [null, null, null, 1, 3, 2]
+        },
+        {
+          "name": "A",
+          "baseFret": 1,
+          "frets": [null, 0, 2, 2, 2, 0],
+          "fingers": [null, null, 2, 1, 3, null]
+        },
+        {
+          "name": "E",
+          "baseFret": 1,
+          "frets": [0, 2, 2, 1, 0, 0],
+          "fingers": [null, 2, 3, 1, null, null]
+        }
+      ],
+      "instructions": "选择一组和弦对，点击开始 60 秒倒计时，结束后填入转换次数直接记录。",
+      "graduationCriteria": "示例目标：三组转换均 ≥ 35 次/分",
+      "poolStatus": "active",
+      "masteryTarget": {
+        "minOmcCount": 35
+      }
+    },
+    {
+      "id": "demo-power-chord-groove",
+      "title": "强力和弦与急停制音示例（TAB + 鼓点）",
+      "category": "rhythm",
+      "mode": "metronome",
+      "durationSeconds": 360,
+      "bpm": {
+        "default": 85,
+        "min": 60,
+        "max": 140,
+        "target": 110
+      },
+      "timeSignature": {
+        "beatsPerBar": 4,
+        "beatUnit": 4
+      },
+      "subdivision": 2,
+      "drumPattern": "rock-8",
+      "tab": {
+        "stepsPerBeat": 2,
+        "totalSteps": 16,
+        "steps": [
+          { "step": 0, "pick": "D", "accent": true, "notes": [{ "string": 6, "fret": 5, "finger": 1 }, { "string": 5, "fret": 7, "finger": 3 }] },
+          { "step": 1, "pick": "D", "palmMute": true, "notes": [{ "string": 6, "fret": 5, "finger": 1, "technique": "pm" }, { "string": 5, "fret": 7, "finger": 3, "technique": "pm" }] },
+          { "step": 2, "pick": "D", "palmMute": true, "notes": [{ "string": 6, "fret": 5, "finger": 1, "technique": "pm" }, { "string": 5, "fret": 7, "finger": 3, "technique": "pm" }] },
+          { "step": 3, "pick": "D", "notes": [{ "string": 6, "fret": "x", "technique": "mute" }, { "string": 5, "fret": "x", "technique": "mute" }] },
+          { "step": 4, "pick": "D", "accent": true, "notes": [{ "string": 6, "fret": 3, "finger": 1 }, { "string": 5, "fret": 5, "finger": 3 }] },
+          { "step": 5, "pick": "D", "palmMute": true, "notes": [{ "string": 6, "fret": 3, "finger": 1, "technique": "pm" }, { "string": 5, "fret": 5, "finger": 3, "technique": "pm" }] },
+          { "step": 6, "pick": "D", "palmMute": true, "notes": [{ "string": 6, "fret": 3, "finger": 1, "technique": "pm" }, { "string": 5, "fret": 5, "finger": 3, "technique": "pm" }] },
+          { "step": 7, "pick": "D", "notes": [{ "string": 6, "fret": "x", "technique": "mute" }, { "string": 5, "fret": "x", "technique": "mute" }] },
+          { "step": 8, "pick": "D", "accent": true, "notes": [{ "string": 5, "fret": 5, "finger": 1 }, { "string": 4, "fret": 7, "finger": 3 }] },
+          { "step": 9, "pick": "D", "palmMute": true, "notes": [{ "string": 5, "fret": 5, "finger": 1, "technique": "pm" }, { "string": 4, "fret": 7, "finger": 3, "technique": "pm" }] },
+          { "step": 10, "pick": "D", "palmMute": true, "notes": [{ "string": 5, "fret": 5, "finger": 1, "technique": "pm" }, { "string": 4, "fret": 7, "finger": 3, "technique": "pm" }] },
+          { "step": 11, "pick": "D", "notes": [{ "string": 5, "fret": "x", "technique": "mute" }, { "string": 4, "fret": "x", "technique": "mute" }] },
+          { "step": 12, "pick": "D", "accent": true, "notes": [{ "string": 6, "fret": 5, "finger": 1 }, { "string": 5, "fret": 7, "finger": 3 }] },
+          { "step": 14, "pick": "D", "notes": [{ "string": 6, "fret": "x", "technique": "mute" }, { "string": 5, "fret": "x", "technique": "mute" }] }
+        ]
+      },
+      "instructions": "示例谱面：演示双音强力和弦、PM 闷音标记与 x 制音急停的联动试听。",
+      "graduationCriteria": "示例目标：110 BPM 稳定达标 2 次",
+      "poolStatus": "active",
+      "masteryTarget": {
+        "minBpm": 110,
+        "minSessions": 2
+      }
+    }
+  ]
+}

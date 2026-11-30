@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-11-30T12:45:00.000Z",
+  "learnerName": "Versi",
+  "tuning": {
+    "name": "Standard E",
+    "referenceHz": 440,
+    "strings": ["E2", "A2", "D3", "G3", "B3", "E4"]
+  },
+  "guitarContext": {
+    "hardware": "电吉他 + 实体吉他音箱（Clean / Overdrive 通道），无外接声卡",
+    "defaultPracticeEnv": "日常以不接音箱干弹为主，后续需要音色时再接音箱",
+    "physicalNotes": [
+      "6 弦弦距处于临界边缘，低把位（1~5 品）若拨弦含垂直指板分量会偶发打品，纯平行切弦时无打品"
+    ]
+  },
+  "goals": {
+    "targetStyles": [
+      "二次元 / 现代日系摇滚（J-Rock、动画 OP/ED、术力口、涩谷系）",
+      "前卫 / 数学摇滚（Math Rock）"
+    ],
+    "targetArtists": [
+      "孤独摇滚（结束乐队）",
+      "MyGO!!!!!",
+      "Yorushika",
+      "Ichika Nito",
+      "Polyphia"
+    ],
+    "currentBaseline": "电吉他零基础，刚看完 JustinGuitar Beginner Grade 1 Module 0-2（D/A/E 和弦、Anchor Finger、1分钟转换、基础四拍下扫）"
+  },
+  "constraints": [
+    "偏好二八定律剪枝，跳过传统民谣扫弦、开放和弦大杂烩与五线谱视奏",
+    "左手小指力量与独立性较弱，低把位（1~5 品）跨品按实困难"
+  ]
+}

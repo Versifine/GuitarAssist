@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://guitar-assist.local/schemas/plan.schema.json",
+  "title": "GuitarAssist Practice Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "planId", "title", "status", "updatedAt", "routines", "exercises"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "planId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-_]{1,64}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "status": {
+      "type": "string",
+      "enum": ["template", "active", "archived"]
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "routines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "estimatedMinutes", "items"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-_]{1,48}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "estimatedMinutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "description": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["exerciseId"],
+              "properties": {
+                "exerciseId": { "type": "string" },
+                "durationSeconds": { "type": "integer", "minimum": 15, "maximum": 3600 },
+                "notes": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "category", "mode", "durationSeconds"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-_]{1,48}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "category": {
+            "type": "string",
+            "enum": ["warmup", "technique", "rhythm", "chords", "riff", "song"]
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["metronome", "omc", "timer"]
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 15,
+            "maximum": 3600
+          },
+          "bpm": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["default", "min", "max"],
+            "properties": {
+              "default": { "type": "integer", "minimum": 20, "maximum": 300 },
+              "min": { "type": "integer", "minimum": 20, "maximum": 300 },
+              "max": { "type": "integer", "minimum": 20, "maximum": 300 },
+              "target": { "type": "integer", "minimum": 20, "maximum": 300 }
+            }
+          },
+          "timeSignature": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["beatsPerBar", "beatUnit"],
+            "properties": {
+              "beatsPerBar": { "type": "integer", "minimum": 1, "maximum": 12 },
+              "beatUnit": { "type": "integer", "enum": [4, 8] }
+            }
+          },
+          "subdivision": {
+            "type": "integer",
+            "enum": [1, 2, 3, 4]
+          },
+          "drumPattern": {
+            "type": "string",
+            "enum": ["click", "rock-8", "jrock-16", "math-groove", "none"]
+          },
+          "fretShift": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["enabled", "baseFret", "defaultOffset", "minOffset", "maxOffset"],
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "baseFret": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "defaultOffset": { "type": "integer", "minimum": -12, "maximum": 15 },
+              "minOffset": { "type": "integer", "minimum": -12, "maximum": 15 },
+              "maxOffset": { "type": "integer", "minimum": -12, "maximum": 15 }
+            }
+          },
+          "omcPairs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+          },
+          "chords": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "frets"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+                "baseFret": { "type": "integer", "minimum": 1, "maximum": 20 },
+                "frets": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6,
+                  "items": {
+                    "oneOf": [
+                      { "type": "integer", "minimum": 0, "maximum": 24 },
+                      { "type": "null" }
+                    ]
+                  }
+                },
+                "fingers": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6,
+                  "items": {
+                    "oneOf": [
+                      { "type": "integer", "minimum": 1, "maximum": 4 },
+                      { "type": "null" }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "tab": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["stepsPerBeat", "totalSteps", "steps"],
+            "properties": {
+              "stepsPerBeat": { "type": "integer", "enum": [1, 2, 3, 4] },
+              "totalSteps": { "type": "integer", "minimum": 1, "maximum": 128 },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["step", "notes"],
+                  "properties": {
+                    "step": { "type": "integer", "minimum": 0, "maximum": 127 },
+                    "pick": { "type": "string", "enum": ["D", "U"] },
+                    "palmMute": { "type": "boolean" },
+                    "accent": { "type": "boolean" },
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["string", "fret"],
+                        "properties": {
+                          "string": { "type": "integer", "minimum": 1, "maximum": 6 },
+                          "fret": {
+                            "oneOf": [
+                              { "type": "integer", "minimum": 0, "maximum": 24 },
+                              { "const": "x" }
+                            ]
+                          },
+                          "finger": { "type": "integer", "minimum": 1, "maximum": 4 },
+                          "technique": {
+                            "type": "string",
+                            "enum": ["normal", "pm", "mute", "hammer", "pull", "slide"]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "instructions": { "type": "string" },
+          "graduationCriteria": { "type": "string" },
+          "poolStatus": {
+            "type": "string",
+            "enum": ["active", "maintenance", "graduated"]
+          },
+          "masteryTarget": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "minBpm": { "type": "integer", "minimum": 20, "maximum": 300 },
+              "maxStartFret": { "type": "integer", "minimum": 0, "maximum": 24 },
+              "minOmcCount": { "type": "integer", "minimum": 1, "maximum": 300 },
+              "minSessions": { "type": "integer", "minimum": 1, "maximum": 100 },
+              "requireAllInSingleSession": { "type": "boolean" }
+            }
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "url"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+                "url": { "type": "string", "format": "uri" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

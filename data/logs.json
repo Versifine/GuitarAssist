@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "entries": [
+    {
+      "id": "log-1796046792330-kr9g1",
+      "timestamp": "2026-11-30T13:53:12.330Z",
+      "date": "2026-11-30",
+      "exerciseId": "demo-single-string-riff",
+      "exerciseTitle": "单弦 Riff 示例（支持把位平移 & 试听）",
+      "durationSeconds": 51,
+      "routineId": "quick-15",
+      "bpm": 80,
+      "fretOffset": 5,
+      "actualStartFret": 7
+    },
+    {
+      "id": "log-1796047773655-1ogft",
+      "timestamp": "2026-11-30T14:09:33.655Z",
+      "date": "2026-11-30",
+      "exerciseId": "demo-omc-dae",
+      "exerciseTitle": "1 分钟和弦转换示例（D / A / E）",
+      "durationSeconds": 240,
+      "routineId": "quick-15",
+      "omcPair": "D ↔ A",
+      "omcCount": 0
+    },
+    {
+      "id": "log-1796047777907-chm5i",
+      "timestamp": "2026-11-30T14:09:37.907Z",
+      "date": "2026-11-30",
+      "exerciseId": "demo-omc-dae",
+      "exerciseTitle": "1 分钟和弦转换示例（D / A / E）",
+      "durationSeconds": 240,
+      "routineId": "quick-15",
+      "omcPair": "D ↔ A",
+      "omcCount": 0
+    }
+  ]
+}

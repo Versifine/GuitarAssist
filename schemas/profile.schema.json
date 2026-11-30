@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://guitar-assist.local/schemas/profile.schema.json",
+  "title": "GuitarAssist Learner Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "updatedAt", "tuning"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "learnerName": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "tuning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "referenceHz", "strings"],
+      "properties": {
+        "name": { "type": "string" },
+        "referenceHz": { "type": "number", "minimum": 415, "maximum": 466 },
+        "strings": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-G][#b]?[0-7]$"
+          }
+        }
+      }
+    },
+    "guitarContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hardware": { "type": "string" },
+        "defaultPracticeEnv": { "type": "string" },
+        "physicalNotes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "goals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targetStyles": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "targetArtists": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "currentBaseline": { "type": "string" }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

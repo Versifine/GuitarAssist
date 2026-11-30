@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --ga-bg: #121720;
+  --ga-surface: #1b222e;
+  --ga-surface-elevated: #161c27;
+  --ga-surface-high: #242d3d;
+  --ga-border: #333f54;
+  --ga-border-subtle: #263042;
+  --ga-text: #eaf0fa;
+  --ga-text-muted: #a6b4cc;
+  --ga-text-dim: #74849e;
+  --ga-primary: #8dc2ff;
+  --ga-primary-hover: #a7d1ff;
+  --ga-on-primary: #0f2540;
+  --ga-primary-container: #223c5c;
+  --ga-on-primary-container: #d8e9ff;
+  --ga-secondary: #a4b7d1;
+  --ga-secondary-container: #273245;
+  --ga-on-secondary-container: #d7e3f5;
+  --ga-tertiary: #c4b0ff;
+  --ga-tertiary-container: #392d5e;
+  --ga-on-tertiary-container: #eae2ff;
+  --ga-success: #5cd6a6;
+  --ga-success-container: #1b3d30;
+  --ga-on-success-container: #cef7e5;
+  --ga-danger: #ff8e8e;
+  --ga-danger-container: #4a2326;
+  --ga-on-danger-container: #ffdada;
+}
+
+@theme inline {
+  --color-canvas: var(--ga-bg);
+  --color-surface: var(--ga-surface);
+  --color-surface-elevated: var(--ga-surface-elevated);
+  --color-surface-high: var(--ga-surface-high);
+  --color-outline: var(--ga-border);
+  --color-outline-soft: var(--ga-border-subtle);
+  --color-ink: var(--ga-text);
+  --color-ink-muted: var(--ga-text-muted);
+  --color-ink-dim: var(--ga-text-dim);
+  --color-primary: var(--ga-primary);
+  --color-primary-hover: var(--ga-primary-hover);
+  --color-on-primary: var(--ga-on-primary);
+  --color-primary-container: var(--ga-primary-container);
+  --color-on-primary-container: var(--ga-on-primary-container);
+  --color-secondary: var(--ga-secondary);
+  --color-secondary-container: var(--ga-secondary-container);
+  --color-on-secondary-container: var(--ga-on-secondary-container);
+  --color-tertiary: var(--ga-tertiary);
+  --color-tertiary-container: var(--ga-tertiary-container);
+  --color-on-tertiary-container: var(--ga-on-tertiary-container);
+  --color-success: var(--ga-success);
+  --color-success-container: var(--ga-success-container);
+  --color-on-success-container: var(--ga-on-success-container);
+  --color-danger: var(--ga-danger);
+  --color-danger-container: var(--ga-danger-container);
+  --color-on-danger-container: var(--ga-on-danger-container);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ga-bg);
+    color: var(--ga-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ga-surface-elevated);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ga-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ga-text-dim);
+}

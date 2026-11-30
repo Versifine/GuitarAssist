@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://guitar-assist.local/schemas/bundle.schema.json",
+  "title": "GuitarAssist Fixed-Format Export/Import Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "exportedAt", "profile", "plan", "logs"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "guitar-assist-bundle"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "profile": {
+      "$ref": "https://guitar-assist.local/schemas/profile.schema.json"
+    },
+    "plan": {
+      "$ref": "https://guitar-assist.local/schemas/plan.schema.json"
+    },
+    "logs": {
+      "$ref": "https://guitar-assist.local/schemas/logs.schema.json"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
